@@ -1,37 +1,78 @@
 <?php
 
 include "infra/conexao.php";
-$ = mysqli_query($conexao, "SELECT * FROM ");
+$resultado = $conn->query("SELECT * FROM usuarios");
 
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>cadastro</title>
-    
+    <title>CRUD de Usuários</title>
 </head>
+
 <body>
-    <header>
-        <h1>CADASTRO</h1>
-    </header>
 
-    <main>
+    <h1>Cadastro de Usuários</h1>
 
-        <form action="public/cadastrar.php" method="POST">
-            <label for="nome"> NOME</label>
-            <input type="text" name="titulo">
-            <br>
-            <label for="Email"> Email</label>
-            <input type="text" name="Email">
-            
-        </form>
+    <form action="public/cadastrar_user.php" method="POST">
 
-    </main>
+        <label>Nome:</label>
+        <input type="text" name="nome" required>
+        <br><br>
 
+        <label>E-mail:</label>
+        <input type="email" name="email" required>
+        <br><br>
 
+        <button type="submit" name="cadastrar">
+            Cadastrar
+        </button>
+
+    </form>
+
+    <h2>Usuários Cadastrados</h2>
+
+    <table border="1">
+
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Ações</th>
+        </tr>
+
+        <?php while ($usuario = $resultado->fetch_assoc()) { ?>
+
+            <tr>
+
+                <td>
+                    <?= $usuario['id'] ?>
+                </td>
+
+                <td>
+                    <?= $usuario['nome'] ?>
+                </td>
+
+                <td>
+                    <?= $usuario['email'] ?>
+                </td>
+
+                <td>
+                    <a href="public/excluir.php?excluir=<?= $usuario['id'] ?>">
+                        Excluir
+                    </a>
+                   <a href="public/editar.php?id=<?= $usuario['id'] ?>">Editar</a>
+                </td>
+
+            </tr>
+
+        <?php } ?>
+
+    </table>
 
 </body>
+
 </html>

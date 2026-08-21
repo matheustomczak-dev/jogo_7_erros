@@ -1,16 +1,21 @@
 <?php
 
-if (isset($_POST ['cadastrar'])) {
+include '../infra/conexao.php';
+
+if (isset($_POST['cadastrar'])) {
     $nome = $_POST['nome'];
-    $email = $_POST ['email'];
+    $email = $_POST['email'];
 
-    $sql = "INSERT INTO usuarios (nome, email) VALUES (?, ?)"; --> 
-    $smt = $conn-> prepare($sql);
+    $sql = 'INSERT INTO usuarios (nome, email) VALUES (?, ?)';
+    $stmt = $conn->prepare($sql);
 
-    $stmt->bind_param("SS" , $nome, $email)
-    $stmt-> execute();
+    if (!$stmt) {
+        die("Erro na preparação do banco de dados: " . $conn->error);
+    }
 
-    header("Location: index.php")
+    $stmt->bind_param('ss', $nome, $email);
+    $stmt->execute();
 
+    header('Location: ../index.php');
     exit;
 }
